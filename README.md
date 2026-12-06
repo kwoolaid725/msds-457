@@ -20,7 +20,7 @@ and the season report).
   reaching on error), ISO, strikeout and walk rates, BABIP, and a small-sample
   flag; `check_pitch_counts()` with `pitch_smart_rules` applies the Pitch Smart
   daily maximums and rest days for ages 7 to 18.
-- Tests moved to testthat: 291 expectations covering normal cases, edge cases,
+- Tests moved to testthat: 294 expectations covering normal cases, edge cases,
   and expected errors. API tests use mocked responses and never touch the network.
 - `inst/extdata/youth_analytics_parity.json` holds R results that the app's
   Python port is tested against.

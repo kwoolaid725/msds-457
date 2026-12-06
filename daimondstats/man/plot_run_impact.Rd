@@ -28,7 +28,9 @@ average expectation; negative bars are runs taken away.
 \details{
 Uses base R graphics, so the plot can be saved with any graphics
 device such as \code{\link[grDevices:png]{grDevices::png()}}. Totals depend on the expectancy matrix
-and on how many events each player had; they are not rates.
+and on how many events each player had; they are not rates. Margins are
+sized to the labels and the plot window, and label text shrinks in a
+narrow window, such as a small RStudio Plots pane, so the plot still draws.
 }
 \examples{
 impact <- calculate_run_impact(reviewed_base_out, run_expectancy_fangraphs)

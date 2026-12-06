@@ -34,6 +34,16 @@ test_that("single events match the FanGraphs matrix by hand", {
   expect_equal(re("54.1"), 0.243 - 0.831)      # picked off first
 })
 
+test_that("plot_run_impact fits long labels into a small plot window", {
+  impact <- calculate_run_impact(reviewed_base_out, run_expectancy_fangraphs)
+  risp <- impact[bitwAnd(impact$bases_before, 6L) > 0, ]
+  for (size in list(c(4, 3), c(3, 2.5), c(9, 6))) {
+    grDevices::pdf(NULL, width = size[1], height = size[2])
+    expect_no_error(plot_run_impact(risp, top = Inf))
+    grDevices::dev.off()
+  }
+})
+
 test_that("plot_run_impact returns sorted totals and checks input", {
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
