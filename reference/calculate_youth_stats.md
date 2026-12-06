@@ -1,7 +1,7 @@
 # Calculate amateur batting statistics across games
 
 Summarize each player's scored games with statistics suited to amateur
-and youth baseball, where fielding errors are common and samples are
+baseball and softball, where fielding errors are common and samples are
 small. Includes on-base percentage with errors (OBPE), isolated power,
 strikeout and walk rates, and batting average on balls in play.
 
@@ -49,7 +49,7 @@ Formulas:
 
 - OBPE = (H + BB + HBP + ROE) / (AB + BB + HBP + SF), where ROE counts
   plays scored as `error`. Errors are an out the defense failed to make,
-  so in youth games OBPE shows how often a batter puts pressure on the
+  so in amateur games OBPE shows how often a batter puts pressure on the
   defense. The idea follows McBride (UC Irvine 2025), who reports that
   on-base with errors predicted youth scoring better than standard OBP;
   the exact formula here is this package's definition.
@@ -80,8 +80,8 @@ for per-game BA, SLG, and OPS.
 ## Examples
 
 ``` r
-youth <- calculate_youth_stats(reviewed_scorecards)
-head(youth[order(-youth$OBPE), c("team", "player", "PA", "OBP", "OBPE")])
+amateur <- calculate_youth_stats(reviewed_scorecards)
+head(amateur[order(-amateur$OBPE), c("team", "player", "PA", "OBP", "OBPE")])
 #>                    team          player PA  OBP OBPE
 #> 43        New York Mets     Bo Bichette  5 0.80 0.80
 #> 2  Arizona Diamondbacks Geraldo Perdomo  4 0.75 0.75

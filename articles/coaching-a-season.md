@@ -1,11 +1,12 @@
 # Coaching a season from paper scorecards
 
-Most amateur teams still keep score on paper. After the season, the
-scorebook holds everything a coach needs to know: who gets on base, who
-puts the ball in play, and how hard each pitcher has been worked. But it
-takes an evening with a calculator to get any of it out. This vignette
-follows a coach through four questions, using the scorecards the dAImond
-Inning app has already read.
+Plenty of teams still keep score on paper, at every level. After the
+season, the scorebook holds what a coach or scorekeeper wants to know:
+who gets on base, who puts the ball in play, and how hard each pitcher
+has been worked. But it takes an evening with a calculator to get any of
+it out. This vignette works through four questions a coach or team
+scorekeeper would ask, using the scorecards the dAImond Inning app has
+already read.
 
 ``` r
 library(daimondstats)
@@ -67,17 +68,18 @@ works on it.
 
 ## Use case 2: who actually gets on base?
 
-In youth baseball the defense makes a lot of errors. Batting average and
-OBP treat reaching on an error as an out, which hides batters who put
-the ball in play and force the defense to make a play.
+In amateur games the defense makes far more errors than in the major
+leagues. Batting average and OBP treat reaching on an error as an out,
+which hides batters who put the ball in play and force the defense to
+make a play.
 [`calculate_youth_stats()`](https://kwoolaid725.github.io/msds-457/reference/calculate_youth_stats.md)
 adds **OBPE**, on-base percentage that counts reaching on an error,
 alongside isolated power (ISO), strikeout and walk rates, and BABIP.
 
 ``` r
-youth <- calculate_youth_stats(reviewed_scorecards, min_pa = 4)
+amateur <- calculate_youth_stats(reviewed_scorecards, min_pa = 4)
 cols <- c("team", "player", "PA", "ROE", "OBP", "OBPE", "ISO", "K_rate")
-head(youth[order(-youth$OBPE), cols], 8)
+head(amateur[order(-amateur$OBPE), cols], 8)
 #>                    team          player PA ROE  OBP OBPE       ISO K_rate
 #> 43        New York Mets     Bo Bichette  5   0 0.80 0.80 1.0000000   0.20
 #> 2  Arizona Diamondbacks Geraldo Perdomo  4   0 0.75 0.75 0.5000000   0.00
@@ -90,8 +92,8 @@ head(youth[order(-youth$OBPE), cols], 8)
 ```
 
 These are major league games, so errors are rare and OBPE barely moves.
-In youth games the gap between OBP and OBPE is often several points. Two
-things to keep in mind:
+In amateur games the gap between OBP and OBPE is often several points.
+Two things to keep in mind:
 
 - Every one of these players has only one game here. `small_sample`
   marks anyone under `min_pa` plate appearances (25 by default). A
@@ -173,7 +175,7 @@ check_pitch_counts(demo_pitch_log, rules = strict)$status
 [`season_report()`](https://kwoolaid725.github.io/msds-457/reference/season_report.md)
 puts the batting table, an on-base chart, and the pitch-count flags into
 one HTML file that opens in any browser and prints on a single page.
-Parents and players can read it without R.
+Anyone on the team can read it without R.
 
 ``` r
 out <- file.path(tempdir(), "season-report.html")
@@ -186,7 +188,7 @@ file.exists(out)
 To see the chart from the report here, compare OBP with OBPE directly:
 
 ``` r
-top <- head(youth[order(-youth$PA, -youth$OBPE), ], 10)
+top <- head(amateur[order(-amateur$PA, -amateur$OBPE), ], 10)
 barplot(rbind(top$OBP, top$OBPE - top$OBP), names.arg = top$player,
         horiz = TRUE, las = 1, col = c("#0875D1", "#9CC9F0"), border = NA,
         xlim = c(0, 1), cex.names = 0.7,

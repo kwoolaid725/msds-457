@@ -13,20 +13,6 @@
 
 - [`calculate_batting_stats()`](https://kwoolaid725.github.io/msds-457/reference/calculate_batting_stats.md)
   : Calculate batting statistics from reviewed plays
-- [`calculate_youth_stats()`](https://kwoolaid725.github.io/msds-457/reference/calculate_youth_stats.md)
-  : Calculate amateur batting statistics across games
-
-## Pitch counts
-
-- [`check_pitch_counts()`](https://kwoolaid725.github.io/msds-457/reference/check_pitch_counts.md)
-  : Check youth pitch counts against Pitch Smart guidelines
-- [`pitch_smart_rules`](https://kwoolaid725.github.io/msds-457/reference/pitch_smart_rules.md)
-  : Pitch Smart daily maximums and rest requirements
-
-## Season report
-
-- [`season_report()`](https://kwoolaid725.github.io/msds-457/reference/season_report.md)
-  : Write a one-page season report
 
 ## Run value
 
@@ -41,6 +27,20 @@
   : Build a team's reference season from an MLB schedule
 - [`compare_personal_season()`](https://kwoolaid725.github.io/msds-457/reference/compare_personal_season.md)
   : Compare a personal game collection with a reference season
+
+## Season report
+
+- [`season_report()`](https://kwoolaid725.github.io/msds-457/reference/season_report.md)
+  : Write a one-page season report
+
+## For amateur leagues
+
+- [`calculate_youth_stats()`](https://kwoolaid725.github.io/msds-457/reference/calculate_youth_stats.md)
+  : Calculate amateur batting statistics across games
+- [`check_pitch_counts()`](https://kwoolaid725.github.io/msds-457/reference/check_pitch_counts.md)
+  : Check youth pitch counts against Pitch Smart guidelines
+- [`pitch_smart_rules`](https://kwoolaid725.github.io/msds-457/reference/pitch_smart_rules.md)
+  : Pitch Smart daily maximums and rest requirements
 
 ## Datasets
 

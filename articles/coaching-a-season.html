@@ -65,12 +65,13 @@
 
     
     
-<p>Most amateur teams still keep score on paper. After the season, the
-scorebook holds everything a coach needs to know: who gets on base, who
-puts the ball in play, and how hard each pitcher has been worked. But it
-takes an evening with a calculator to get any of it out. This vignette
-follows a coach through four questions, using the scorecards the dAImond
-Inning app has already read.</p>
+<p>Plenty of teams still keep score on paper, at every level. After the
+season, the scorebook holds what a coach or scorekeeper wants to know:
+who gets on base, who puts the ball in play, and how hard each pitcher
+has been worked. But it takes an evening with a calculator to get any of
+it out. This vignette works through four questions a coach or team
+scorekeeper would ask, using the scorecards the dAImond Inning app has
+already read.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://kwoolaid725.github.io/msds-457/">daimondstats</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
@@ -122,16 +123,17 @@ works on it.</p>
 <div class="section level2">
 <h2 id="use-case-2-who-actually-gets-on-base">Use case 2: who actually gets on base?<a class="anchor" aria-label="anchor" href="#use-case-2-who-actually-gets-on-base"></a>
 </h2>
-<p>In youth baseball the defense makes a lot of errors. Batting average
-and OBP treat reaching on an error as an out, which hides batters who
-put the ball in play and force the defense to make a play.
-<code><a href="../reference/calculate_youth_stats.html">calculate_youth_stats()</a></code> adds <strong>OBPE</strong>, on-base
-percentage that counts reaching on an error, alongside isolated power
-(ISO), strikeout and walk rates, and BABIP.</p>
+<p>In amateur games the defense makes far more errors than in the major
+leagues. Batting average and OBP treat reaching on an error as an out,
+which hides batters who put the ball in play and force the defense to
+make a play. <code><a href="../reference/calculate_youth_stats.html">calculate_youth_stats()</a></code> adds
+<strong>OBPE</strong>, on-base percentage that counts reaching on an
+error, alongside isolated power (ISO), strikeout and walk rates, and
+BABIP.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">youth</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_youth_stats.html">calculate_youth_stats</a></span><span class="op">(</span><span class="va">reviewed_scorecards</span>, min_pa <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">amateur</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_youth_stats.html">calculate_youth_stats</a></span><span class="op">(</span><span class="va">reviewed_scorecards</span>, min_pa <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"team"</span>, <span class="st">"player"</span>, <span class="st">"PA"</span>, <span class="st">"ROE"</span>, <span class="st">"OBP"</span>, <span class="st">"OBPE"</span>, <span class="st">"ISO"</span>, <span class="st">"K_rate"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">youth</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">youth</span><span class="op">$</span><span class="va">OBPE</span><span class="op">)</span>, <span class="va">cols</span><span class="op">]</span>, <span class="fl">8</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">amateur</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">amateur</span><span class="op">$</span><span class="va">OBPE</span><span class="op">)</span>, <span class="va">cols</span><span class="op">]</span>, <span class="fl">8</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                    team          player PA ROE  OBP OBPE       ISO K_rate</span></span>
 <span><span class="co">#&gt; 43        New York Mets     Bo Bichette  5   0 0.80 0.80 1.0000000   0.20</span></span>
 <span><span class="co">#&gt; 2  Arizona Diamondbacks Geraldo Perdomo  4   0 0.75 0.75 0.5000000   0.00</span></span>
@@ -142,7 +144,7 @@ percentage that counts reaching on an error, alongside isolated power
 <span><span class="co">#&gt; 16  St. Louis Cardinals   Nathan Church  4   0 0.50 0.50 0.0000000   0.25</span></span>
 <span><span class="co">#&gt; 22      Minnesota Twins  Edouard Julien  2   0 0.50 0.50 0.0000000   0.00</span></span></code></pre></div>
 <p>These are major league games, so errors are rare and OBPE barely
-moves. In youth games the gap between OBP and OBPE is often several
+moves. In amateur games the gap between OBP and OBPE is often several
 points. Two things to keep in mind:</p>
 <ul>
 <li>Every one of these players has only one game here.
@@ -219,7 +221,7 @@ has before every game: who can pitch today?</p>
 </h2>
 <p><code><a href="../reference/season_report.html">season_report()</a></code> puts the batting table, an on-base
 chart, and the pitch-count flags into one HTML file that opens in any
-browser and prints on a single page. Parents and players can read it
+browser and prints on a single page. Anyone on the team can read it
 without R.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"season-report.html"</span><span class="op">)</span></span>
@@ -230,7 +232,7 @@ without R.</p>
 <p>To see the chart from the report here, compare OBP with OBPE
 directly:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">youth</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">youth</span><span class="op">$</span><span class="va">PA</span>, <span class="op">-</span><span class="va">youth</span><span class="op">$</span><span class="va">OBPE</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">10</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">amateur</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="op">-</span><span class="va">amateur</span><span class="op">$</span><span class="va">PA</span>, <span class="op">-</span><span class="va">amateur</span><span class="op">$</span><span class="va">OBPE</span><span class="op">)</span>, <span class="op">]</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/barplot.html" class="external-link">barplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">top</span><span class="op">$</span><span class="va">OBP</span>, <span class="va">top</span><span class="op">$</span><span class="va">OBPE</span> <span class="op">-</span> <span class="va">top</span><span class="op">$</span><span class="va">OBP</span><span class="op">)</span>, names.arg <span class="op">=</span> <span class="va">top</span><span class="op">$</span><span class="va">player</span>,</span>
 <span>        horiz <span class="op">=</span> <span class="cn">TRUE</span>, las <span class="op">=</span> <span class="fl">1</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0875D1"</span>, <span class="st">"#9CC9F0"</span><span class="op">)</span>, border <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>        xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, cex.names <span class="op">=</span> <span class="fl">0.7</span>,</span>
