@@ -40,7 +40,9 @@ Invisibly, a data frame with `player`, optional `team`, `events` and
 Uses base R graphics, so the plot can be saved with any graphics device
 such as [`grDevices::png()`](https://rdrr.io/r/grDevices/png.html).
 Totals depend on the expectancy matrix and on how many events each
-player had; they are not rates.
+player had; they are not rates. Margins are sized to the labels and the
+plot window, and label text shrinks in a narrow window, such as a small
+RStudio Plots pane, so the plot still draws.
 
 ## See also
 

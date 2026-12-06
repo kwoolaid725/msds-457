@@ -26,6 +26,10 @@
   mocked responses, so tests never use the network.
 - `inst/extdata/youth_analytics_parity.json` holds R results that the
   app’s Python port is tested against.
+- [`plot_run_impact()`](https://kwoolaid725.github.io/msds-457/reference/plot_run_impact.md)
+  fits its labels, title, and axis label to the plot window, so it draws
+  in a small RStudio Plots pane instead of failing with “figure margins
+  too large”.
 - `httr2` and `grDevices` added to Imports; `testthat` and `withr` to
   Suggests.
 
