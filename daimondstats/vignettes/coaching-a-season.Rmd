@@ -11,12 +11,12 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5)
 ```
 
-Most amateur teams still keep score on paper. After the season, the
-scorebook holds everything a coach needs to know: who gets on base, who puts
-the ball in play, and how hard each pitcher has been worked. But it takes an
-evening with a calculator to get any of it out. This vignette follows a coach
-through four questions, using the scorecards the dAImond Inning app has
-already read.
+Plenty of teams still keep score on paper, at every level. After the season,
+the scorebook holds what a coach or scorekeeper wants to know: who gets on
+base, who puts the ball in play, and how hard each pitcher has been worked.
+But it takes an evening with a calculator to get any of it out. This vignette
+works through four questions a coach or team scorekeeper would ask, using the
+scorecards the dAImond Inning app has already read.
 
 ```{r setup}
 library(daimondstats)
@@ -58,20 +58,20 @@ on it.
 
 ## Use case 2: who actually gets on base?
 
-In youth baseball the defense makes a lot of errors. Batting average and OBP
+In amateur games the defense makes far more errors than in the major leagues. Batting average and OBP
 treat reaching on an error as an out, which hides batters who put the ball in
 play and force the defense to make a play. `calculate_youth_stats()` adds
 **OBPE**, on-base percentage that counts reaching on an error, alongside
 isolated power (ISO), strikeout and walk rates, and BABIP.
 
-```{r youth}
-youth <- calculate_youth_stats(reviewed_scorecards, min_pa = 4)
+```{r amateur}
+amateur <- calculate_youth_stats(reviewed_scorecards, min_pa = 4)
 cols <- c("team", "player", "PA", "ROE", "OBP", "OBPE", "ISO", "K_rate")
-head(youth[order(-youth$OBPE), cols], 8)
+head(amateur[order(-amateur$OBPE), cols], 8)
 ```
 
 These are major league games, so errors are rare and OBPE barely moves. In
-youth games the gap between OBP and OBPE is often several points. Two things
+amateur games the gap between OBP and OBPE is often several points. Two things
 to keep in mind:
 
 * Every one of these players has only one game here. `small_sample` marks
@@ -123,7 +123,7 @@ check_pitch_counts(demo_pitch_log, rules = strict)$status
 
 `season_report()` puts the batting table, an on-base chart, and the
 pitch-count flags into one HTML file that opens in any browser and prints
-on a single page. Parents and players can read it without R.
+on a single page. Anyone on the team can read it without R.
 
 ```{r report}
 out <- file.path(tempdir(), "season-report.html")
@@ -135,7 +135,7 @@ file.exists(out)
 To see the chart from the report here, compare OBP with OBPE directly:
 
 ```{r obpe-plot, fig.alt = "Bar chart comparing OBP and OBPE for the batters with the most plate appearances"}
-top <- head(youth[order(-youth$PA, -youth$OBPE), ], 10)
+top <- head(amateur[order(-amateur$PA, -amateur$OBPE), ], 10)
 barplot(rbind(top$OBP, top$OBPE - top$OBP), names.arg = top$player,
         horiz = TRUE, las = 1, col = c("#0875D1", "#9CC9F0"), border = NA,
         xlim = c(0, 1), cex.names = 0.7,

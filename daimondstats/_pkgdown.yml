@@ -22,14 +22,6 @@ reference:
 - title: Batting statistics
   contents:
   - calculate_batting_stats
-  - calculate_youth_stats
-- title: Pitch counts
-  contents:
-  - check_pitch_counts
-  - pitch_smart_rules
-- title: Season report
-  contents:
-  - season_report
 - title: Run value
   contents:
   - calculate_run_impact
@@ -38,6 +30,14 @@ reference:
   contents:
   - season_games
   - compare_personal_season
+- title: Season report
+  contents:
+  - season_report
+- title: For amateur leagues
+  contents:
+  - calculate_youth_stats
+  - check_pitch_counts
+  - pitch_smart_rules
 - title: Datasets
   contents:
   - reviewed_scorecards

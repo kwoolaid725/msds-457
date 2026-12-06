@@ -1,22 +1,25 @@
 # MSDS 457 final project: daimondstats
 
-Woohyun Kim's R package for analyzing baseball games kept on paper scorecards
-and read by the dAImond Inning app. The current package is
-[daimondstats 0.1.0](daimondstats/README.md). Two vignettes walk through it:
+Woohyun Kim's R package for analyzing baseball games scored on paper and read
+by the dAImond Inning app. It is for fans and hobbyists who score games;
+coaches, players, and scorekeepers at any level; and analysts and students who
+use R. The current package is [daimondstats 0.1.0](daimondstats/README.md), with
+a [pkgdown site](https://kwoolaid725.github.io/msds-457/). Two vignettes walk
+through it: [From scorecard to run value](daimondstats/vignettes/from-scorecard-to-run-value.Rmd)
+(batting lines to RE24, and a scored game inside its team's full season) and
 [Coaching a season from paper scorecards](daimondstats/vignettes/coaching-a-season.Rmd)
-(loading games, OBPE, Pitch Smart checks, season report) and
-[From scorecard to run value](daimondstats/vignettes/from-scorecard-to-run-value.Rmd)
-(batting lines to RE24, and a scored game inside its team's full season).
+(loading games, season batting rates, pitch-count checks for amateur leagues,
+and the season report).
 
 ## Version 0.1.0
 
 - `daimond_auth()` and `daimond_games()` download a user's reviewed plays and
   pitcher lines from the dAImond Inning app's read-only API with a personal key.
-- `calculate_youth_stats()`: OBPE (on base including reaching on error), ISO,
-  strikeout and walk rates, BABIP, and a small-sample flag.
-- `check_pitch_counts()` with `pitch_smart_rules`: Pitch Smart daily maximums
-  and rest days for ages 7 to 18.
 - `season_report()`: a self-contained one-page HTML report.
+- For amateur leagues: `calculate_youth_stats()` adds OBPE (on base including
+  reaching on error), ISO, strikeout and walk rates, BABIP, and a small-sample
+  flag; `check_pitch_counts()` with `pitch_smart_rules` applies the Pitch Smart
+  daily maximums and rest days for ages 7 to 18.
 - Tests moved to testthat: 291 expectations covering normal cases, edge cases,
   and expected errors. API tests use mocked responses and never touch the network.
 - `inst/extdata/youth_analytics_parity.json` holds R results that the app's
@@ -133,10 +136,9 @@ corrections; agreement is not an independent classifier-accuracy estimate.
 - [Official game totals](daimondstats/inst/extdata/reviewed_game_totals.csv)
 - [Official player totals](daimondstats/inst/extdata/reviewed_player_totals.csv)
 
-The November 26, 2026 `R CMD check --as-cran --no-manual` of version 0.1.0 on
-R 4.5.1 ran all examples, the testthat suite, and both vignettes. Its one NOTE is
-CRAN's standard "New submission" message plus the data-guide link, which
-returned 404 only because it was checked before this commit was pushed.
+The December 5, 2026 `R CMD check --as-cran --no-manual` of version 0.1.0 on
+R 4.5.1 ran all examples, the testthat suite, and both vignettes, with 0 errors,
+0 warnings, and 1 NOTE: CRAN's standard "New submission" message.
 [Check log](validation/R-CMD-check.log). PDF manual generation was not checked.
 
 ## Final deliverables
@@ -147,4 +149,4 @@ separately for Canvas submission.
 AI assistance: An OpenAI assistant helped with implementation, verification,
 tests, documentation, the chart, and the progress update. Claude helped with the
 version 0.0.4 to 0.1.0 base-out data, RE24 plot, vignettes, season adapter,
-youth statistics, pitch-count check, API client, season report, and tests.
+amateur batting statistics, pitch-count check, API client, season report, and tests.
